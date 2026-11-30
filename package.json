@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start --hostname 0.0.0.0",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
@@ -19,7 +19,7 @@
     "@prisma/client": "6.12.0",
     "jszip": "^3.10.2",
     "lucide-react": "1.39.0",
-    "next": "16.3.4",
+    "next": "16.4.6",
     "next-auth": "^4.24.15",
     "react": "19.2.8",
     "react-dom": "19.2.8"
@@ -35,7 +35,7 @@
     "@vitejs/plugin-react": "6.1.1",
     "dotenv": "17.4.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "16.4.6",
     "jsdom": "30.0.1",
     "prisma": "6.12.0",
     "typescript": "5.9.3",
