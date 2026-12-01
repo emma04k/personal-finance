@@ -22,6 +22,18 @@ describe("AppShell", () => {
     expect(navigation).toHaveTextContent("Más");
   });
 
+  it("provides visible sign-in links for desktop and mobile layouts", () => {
+    render(<AppShell />);
+
+    const signInLinks = screen.getAllByRole("link", { name: "Iniciar sesión" });
+
+    expect(signInLinks).toHaveLength(2);
+    expect(signInLinks[0]).toHaveAttribute("href", "/api/auth/signin");
+    expect(signInLinks[0]).toHaveClass("desktop-sign-in-link");
+    expect(signInLinks[1]).toHaveAttribute("href", "/api/auth/signin");
+    expect(signInLinks[1]).toHaveClass("mobile-sign-in-link");
+  });
+
   it("opens and closes the quick transaction sheet", async () => {
     const user = userEvent.setup();
     render(<AppShell />);

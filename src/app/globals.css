@@ -169,6 +169,13 @@ h2 {
   padding: calc(12px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
 }
 
+.mobile-header-actions {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: end;
+  gap: 4px;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -224,6 +231,33 @@ h2 {
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.sign-in-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid var(--primary);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--primary-strong);
+  font-size: 0.88rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition), filter var(--transition);
+}
+
+.sign-in-link:hover {
+  background: var(--primary-soft);
+}
+
+.mobile-sign-in-link {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
 }
 
 .main-content {
@@ -1200,6 +1234,14 @@ h2 {
     display: flex;
     align-items: center;
     margin-top: 16px;
+  }
+
+  .desktop-sign-in-link {
+    justify-content: flex-start;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 0 14px;
+    font-size: 0.95rem;
   }
 
   .mobile-header,

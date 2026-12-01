@@ -113,13 +113,21 @@ export function AppShell({
             <Plus aria-hidden="true" size={20} />
             Añadir transacción
           </button>
+          <Link className="sign-in-link desktop-sign-in-link" href="/api/auth/signin">
+            Iniciar sesión
+          </Link>
         </nav>
       </aside>
 
       <div className="app-content">
         <header className="mobile-header">
           <Brand />
-          <span className="phase-badge">Fase 0</span>
+          <div className="mobile-header-actions">
+            <span className="phase-badge">Fase 0</span>
+            <Link className="sign-in-link mobile-sign-in-link" href="/api/auth/signin">
+              Iniciar sesión
+            </Link>
+          </div>
         </header>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
