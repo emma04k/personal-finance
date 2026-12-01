@@ -28,7 +28,7 @@ describe("monthly reports CSV export page contract", () => {
 
     expect(page).toMatch(/export default async function ReportsPage/);
     expect(page).toMatch(/searchParams:\s*Promise/);
-    expect(page).toMatch(/<AppShell activeHref="\/more">/);
+    expect(page).toMatch(/<AppShellWithSession activeHref="\/more">/);
     expect(page).toMatch(/requireCurrentOwnershipContext\(\)/);
     expect(page).toMatch(/new PrismaOwnedPlanningRepository\(prisma\)/);
     expect(page).toMatch(/listPeriodsForOwner\(owner\.userId\)/);

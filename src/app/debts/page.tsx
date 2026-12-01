@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 import { formatCurrencyMinorUnits } from "@/modules/finance/application/currency-amount";
 import type { DebtBand } from "@/modules/debt/domain/debt-diagnostic";
 import type { OwnedDebtAccount } from "@/modules/debt/application/owned-debt-account-repository";
@@ -46,7 +46,7 @@ export default async function DebtsPage() {
   const state = await loadDebtAccountListState();
 
   return (
-    <AppShell activeHref="/debts">
+    <AppShellWithSession activeHref="/debts">
       <section className="debt-page" aria-labelledby="debt-diagnostic-heading">
         <div className="debt-hero">
           <div>
@@ -103,7 +103,7 @@ export default async function DebtsPage() {
             </>
           )}
       </section>
-    </AppShell>
+    </AppShellWithSession>
   );
 }
 

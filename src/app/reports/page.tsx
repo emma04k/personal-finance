@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 import {
   AuthenticationRequiredError,
   UserNotActiveError,
@@ -34,7 +34,7 @@ export default async function ReportsPage({
 
   if (state.status === "authentication-required") {
     return (
-      <AppShell activeHref="/more">
+      <AppShellWithSession activeHref="/more">
         <section className="reports-page" aria-labelledby="reports-heading">
           <p className="eyebrow">Reporte mensual</p>
           <h1 id="reports-heading">Reportes</h1>
@@ -45,14 +45,14 @@ export default async function ReportsPage({
             </div>
           </div>
         </section>
-      </AppShell>
+      </AppShellWithSession>
     );
   }
 
   const { periods, selectedPeriod } = state;
 
   return (
-    <AppShell activeHref="/more">
+    <AppShellWithSession activeHref="/more">
       <section className="reports-page" aria-labelledby="reports-heading">
         <p className="eyebrow">Reporte mensual</p>
         <h1 id="reports-heading">Reportes</h1>
@@ -120,7 +120,7 @@ export default async function ReportsPage({
           </div>
         )}
       </section>
-    </AppShell>
+    </AppShellWithSession>
   );
 }
 

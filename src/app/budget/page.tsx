@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 import {
   AuthenticationRequiredError,
   UserNotActiveError,
@@ -51,7 +51,7 @@ export default async function BudgetPage() {
 
   if (state.status === "authentication-required") {
     return (
-      <AppShell activeHref="/budget">
+      <AppShellWithSession activeHref="/budget">
         <section className="budget-page" aria-labelledby="budget-heading">
           <p className="eyebrow">Plan mensual</p>
           <h1 id="budget-heading">Presupuesto</h1>
@@ -64,12 +64,12 @@ export default async function BudgetPage() {
             </div>
           </div>
         </section>
-      </AppShell>
+      </AppShellWithSession>
     );
   }
 
   return (
-    <AppShell activeHref="/budget">
+    <AppShellWithSession activeHref="/budget">
       <BudgetPlanningContent
         periods={state.periods}
         categories={state.categories}
@@ -77,7 +77,7 @@ export default async function BudgetPage() {
         transactions={state.transactions}
         currentPeriod={state.currentPeriod}
       />
-    </AppShell>
+    </AppShellWithSession>
   );
 }
 

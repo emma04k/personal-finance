@@ -48,7 +48,7 @@ describe("budget planning page contract", () => {
     expect(page).toMatch(/new PrismaOwnedPlanningRepository\(prisma\)/);
     expect(page).toMatch(/listPeriodsForOwner\(owner\.userId\)/);
     expect(page).toMatch(/listActiveCategoriesForOwner\(owner\.userId\)/);
-    expect(page).toMatch(/<AppShell activeHref="\/budget">/);
+    expect(page).toMatch(/<AppShellWithSession activeHref="\/budget">/);
     expect(page).toMatch(/aria-labelledby="budget-heading"/);
     expect(page).toMatch(/BudgetPeriodForm/);
   });

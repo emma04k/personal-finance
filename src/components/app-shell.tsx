@@ -28,14 +28,17 @@ const navigationItems = [
 export function AppShell({
   activeHref = "/",
   children,
+  viewer,
 }: {
   activeHref?: string;
   children?: ReactNode;
+  viewer?: { readonly name: string; readonly email: string };
 }) {
   const [isQuickAddOpen, setQuickAddOpen] = useState(false);
   const amountInputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const invokingButtonRef = useRef<HTMLButtonElement>(null);
+  const viewerLabel = viewer?.name.trim() || viewer?.email;
 
   useEffect(() => {
     if (isQuickAddOpen) {
@@ -113,9 +116,13 @@ export function AppShell({
             <Plus aria-hidden="true" size={20} />
             Añadir transacción
           </button>
-          <Link className="sign-in-link desktop-sign-in-link" href="/api/auth/signin">
-            Iniciar sesión
-          </Link>
+          {viewer ? (
+            <span className="user-identity desktop-user-identity">{viewerLabel}</span>
+          ) : (
+            <Link className="sign-in-link desktop-sign-in-link" href="/api/auth/signin">
+              Iniciar sesión
+            </Link>
+          )}
         </nav>
       </aside>
 
@@ -124,9 +131,13 @@ export function AppShell({
           <Brand />
           <div className="mobile-header-actions">
             <span className="phase-badge">Fase 0</span>
-            <Link className="sign-in-link mobile-sign-in-link" href="/api/auth/signin">
-              Iniciar sesión
-            </Link>
+            {viewer ? (
+              <span className="user-identity mobile-user-identity">{viewerLabel}</span>
+            ) : (
+              <Link className="sign-in-link mobile-sign-in-link" href="/api/auth/signin">
+                Iniciar sesión
+              </Link>
+            )}
           </div>
         </header>
 

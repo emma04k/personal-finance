@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 
 export default function MorePage() {
   return (
-    <AppShell activeHref="/more">
+    <AppShellWithSession activeHref="/more">
       <section className="placeholder-page" aria-labelledby="more-heading">
         <p className="eyebrow">Preferencias</p>
         <h1 id="more-heading">Más opciones</h1>
@@ -13,6 +13,6 @@ export default function MorePage() {
           <span>Exporta tu periodo seleccionado como CSV seguro.</span>
         </div>
       </section>
-    </AppShell>
+    </AppShellWithSession>
   );
 }

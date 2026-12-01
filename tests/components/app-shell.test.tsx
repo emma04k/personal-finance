@@ -34,6 +34,28 @@ describe("AppShell", () => {
     expect(signInLinks[1]).toHaveClass("mobile-sign-in-link");
   });
 
+  it("replaces desktop and mobile sign-in links with the authenticated user's name", () => {
+    render(<AppShell viewer={{ name: "María López", email: "maria@example.com" }} />);
+
+    expect(screen.queryAllByRole("link", { name: "Iniciar sesión" })).toHaveLength(0);
+
+    const userIdentities = screen.getAllByText("María López");
+    expect(userIdentities).toHaveLength(2);
+    expect(userIdentities[0]).toHaveClass("desktop-user-identity");
+    expect(userIdentities[1]).toHaveClass("mobile-user-identity");
+  });
+
+  it("uses the authenticated user's email when no display name is available", () => {
+    render(<AppShell viewer={{ name: "", email: "maria@example.com" }} />);
+
+    expect(screen.queryAllByRole("link", { name: "Iniciar sesión" })).toHaveLength(0);
+
+    const userIdentities = screen.getAllByText("maria@example.com");
+    expect(userIdentities).toHaveLength(2);
+    expect(userIdentities[0]).toHaveClass("desktop-user-identity");
+    expect(userIdentities[1]).toHaveClass("mobile-user-identity");
+  });
+
   it("opens and closes the quick transaction sheet", async () => {
     const user = userEvent.setup();
     render(<AppShell />);

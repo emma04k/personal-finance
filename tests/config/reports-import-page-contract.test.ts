@@ -17,7 +17,7 @@ describe("workbook import preview page contract", () => {
     const page = source(importPagePath);
 
     expect(page).toMatch(/export default async function ReportsImportPage/);
-    expect(page).toMatch(/<AppShell activeHref="\/more">/);
+    expect(page).toMatch(/<AppShellWithSession activeHref="\/more">/);
     expect(page).toMatch(/requireCurrentOwnershipContext\(\)/);
     expect(page).toMatch(/new PrismaOwnedPlanningRepository\(prisma\)/);
     expect(page).toMatch(/listPeriodsForOwner\(owner\.userId\)/);

@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 import {
   AuthenticationRequiredError,
   UserNotActiveError,
@@ -36,7 +36,7 @@ export default async function ReportsImportPage() {
 
   if (state.status === "authentication-required") {
     return (
-      <AppShell activeHref="/more">
+      <AppShellWithSession activeHref="/more">
         <section className="reports-page" aria-labelledby="reports-import-heading">
           <p className="eyebrow">Previsualizar importación</p>
           <h1 id="reports-import-heading">Importar workbook</h1>
@@ -47,7 +47,7 @@ export default async function ReportsImportPage() {
             </div>
           </div>
         </section>
-      </AppShell>
+      </AppShellWithSession>
     );
   }
 
@@ -59,7 +59,7 @@ export default async function ReportsImportPage() {
   }));
 
   return (
-    <AppShell activeHref="/more">
+    <AppShellWithSession activeHref="/more">
       <section className="reports-page" aria-labelledby="reports-import-heading">
         <p className="eyebrow">Previsualizar importación</p>
         <h1 id="reports-import-heading">Importar workbook</h1>
@@ -83,7 +83,7 @@ export default async function ReportsImportPage() {
           </div>
         )}
       </section>
-    </AppShell>
+    </AppShellWithSession>
   );
 }
 

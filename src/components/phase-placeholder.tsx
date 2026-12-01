@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 
 export function PhasePlaceholder({
   activeHref,
@@ -12,7 +12,7 @@ export function PhasePlaceholder({
   title: string;
 }) {
   return (
-    <AppShell activeHref={activeHref}>
+    <AppShellWithSession activeHref={activeHref}>
       <section className="placeholder-page" aria-labelledby="placeholder-title">
         <p className="eyebrow">{eyebrow}</p>
         <h1 id="placeholder-title">{title}</h1>
@@ -21,6 +21,6 @@ export function PhasePlaceholder({
           Este módulo se construirá en una fase posterior.
         </div>
       </section>
-    </AppShell>
+    </AppShellWithSession>
   );
 }

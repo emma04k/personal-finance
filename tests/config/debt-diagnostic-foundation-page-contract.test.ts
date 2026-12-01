@@ -33,7 +33,7 @@ describe("debt diagnostic foundation page contract", () => {
     const page = source(debtsPagePath);
 
     expect(page).not.toMatch(/PhasePlaceholder/);
-    expect(page).toMatch(/<AppShell activeHref="\/debts">/);
+    expect(page).toMatch(/<AppShellWithSession activeHref="\/debts">/);
     expect(page).toMatch(/aria-labelledby="debt-diagnostic-heading"/);
     expect(page).toMatch(/id="debt-diagnostic-heading">Debt diagnostic<\/h1>/);
     expect(page).toMatch(/monthly debt payments divided by monthly income/i);

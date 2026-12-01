@@ -25,7 +25,7 @@ describe("dashboard monthly overview page contract", () => {
     const page = source(dashboardPagePath);
 
     expect(page).toMatch(/export default async function DashboardPage/);
-    expect(page).toMatch(/<AppShell activeHref="\/dashboard">/);
+    expect(page).toMatch(/<AppShellWithSession activeHref="\/dashboard">/);
     expect(page).toMatch(/requireCurrentOwnershipContext\(\)/);
     expect(page).toMatch(/new PrismaOwnedPlanningRepository\(prisma\)/);
     expect(page).toMatch(/listPeriodsForOwner\(owner\.userId\)/);

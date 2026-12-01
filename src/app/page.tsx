@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 
 export default function HomePage() {
-  return <AppShell />;
+  return <AppShellWithSession />;
 }

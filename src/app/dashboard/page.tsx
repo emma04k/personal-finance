@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { AppShellWithSession } from "@/components/app-shell-with-session";
 import {
   AuthenticationRequiredError,
   UserNotActiveError,
@@ -39,7 +39,7 @@ export default async function DashboardPage() {
 
   if (state.status === "authentication-required") {
     return (
-      <AppShell activeHref="/dashboard">
+      <AppShellWithSession activeHref="/dashboard">
         <section className="dashboard-page" aria-labelledby="dashboard-heading">
           <p className="eyebrow">Dashboard mensual</p>
           <h1 id="dashboard-heading">Dashboard</h1>
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
             </div>
           </div>
         </section>
-      </AppShell>
+      </AppShellWithSession>
     );
   }
 
@@ -60,9 +60,9 @@ export default async function DashboardPage() {
     : null;
 
   return (
-    <AppShell activeHref="/dashboard">
+    <AppShellWithSession activeHref="/dashboard">
       <DashboardContent currentPeriod={currentPeriod} summaryResult={summaryResult} />
-    </AppShell>
+    </AppShellWithSession>
   );
 }
 
