@@ -53,7 +53,7 @@ test("keeps the mobile shell within the viewport with accessible primary targets
       .sort((left, right) => left.x - right.x),
   );
 
-  expect(targetBoxes).toHaveLength(5);
+  expect(targetBoxes).toHaveLength(4);
   for (const target of targetBoxes) {
     expect(target.width, `${target.label} target width`).toBeGreaterThanOrEqual(44);
     expect(target.height, `${target.label} target height`).toBeGreaterThanOrEqual(44);
@@ -83,38 +83,11 @@ test("keeps the mobile shell within the viewport with accessible primary targets
   expect(Math.abs(navSafeArea.viewportHeight - navSafeArea.bottom)).toBeLessThanOrEqual(1);
 });
 
-test("traps dialog focus and restores the exact mobile invoker on Escape", async ({
-  page,
-}) => {
-  const bottomNav = page.locator(".bottom-nav");
-  const invokingButton = bottomNav.getByRole("button", {
-    name: "Añadir transacción",
-  });
-
-  await invokingButton.click();
-  await expect(page.getByRole("dialog", { name: "Nueva transacción" })).toBeVisible();
-
-  const amountInput = page.getByLabel("Monto");
-  const closeButton = page.getByRole("button", { name: "Cerrar" });
-  await expect(amountInput).toBeFocused();
-  const inputFontSize = await amountInput.evaluate((element) =>
-    Number.parseFloat(getComputedStyle(element).fontSize),
-  );
-  expect(inputFontSize).toBeGreaterThanOrEqual(16);
-
-  const sheetSafeAreaPadding = await page.locator(".quick-add-sheet").evaluate((element) =>
-    Number.parseFloat(getComputedStyle(element).paddingBottom),
-  );
-  expect(sheetSafeAreaPadding).toBeGreaterThanOrEqual(24);
-
-  await page.keyboard.press("Tab");
-  await expect(closeButton).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
-  await expect(amountInput).toBeFocused();
-
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog", { name: "Nueva transacción" })).toBeHidden();
-  await expect(invokingButton).toBeFocused();
+test("does not expose quick-add to unauthenticated mobile visitors", async ({ page }) => {
+  await expect(
+    page.getByRole("button", { name: "Añadir transacción" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Nueva transacción" })).toHaveCount(0);
 });
 
 test("reduces computed transition and animation behavior", async ({ page }) => {

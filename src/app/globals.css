@@ -442,6 +442,10 @@ h2 {
   -webkit-backdrop-filter: blur(18px);
 }
 
+.bottom-nav-without-quick-add {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .nav-link,
 .bottom-add-button {
   display: flex;
@@ -578,14 +582,59 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.quick-add-form select {
+.quick-add-form > input:not([type="hidden"]),
+.quick-add-form > select {
   width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--background);
   font-size: 16px;
+}
+
+.quick-add-form .field-help,
+.quick-add-form .field-error {
+  min-height: 1.35em;
+  margin: -4px 0 4px;
+  font-size: 0.9rem;
+}
+
+.quick-add-form .field-help,
+.quick-add-recovery {
+  color: var(--text-muted);
+}
+
+.quick-add-form .field-error {
+  color: #b42318;
+}
+
+.quick-add-form [aria-invalid="true"] {
+  border-color: #b42318;
+  box-shadow: 0 0 0 1px #b42318;
+}
+
+.quick-add-form .form-feedback,
+.quick-add-recovery {
+  margin: 2px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+.quick-add-form .form-feedback-error {
+  border-left: 4px solid #b42318;
+}
+
+.quick-add-form .form-feedback-success {
+  border-left: 4px solid var(--primary);
+}
+
+.quick-add-recovery a {
+  color: var(--primary-strong);
+  font-weight: 750;
 }
 
 .form-note {

@@ -40,6 +40,21 @@ describe("AppShellWithSession", () => {
     expect(wrapper).toMatch(/<AppShell[\s\S]*viewer=\{viewer\}/);
   });
 
+  it("loads only the active current owner's safe quick-add display data", () => {
+    const wrapper = source(wrapperPath);
+
+    expect(wrapper).toMatch(/requireCurrentOwnershipContext\(\)/);
+    expect(wrapper).toMatch(/listPeriodsForOwner\(owner\.userId\)/);
+    expect(wrapper).toMatch(/listActiveCategoriesForOwner\(owner\.userId\)/);
+    expect(wrapper).toMatch(/selectDisplayedBudgetPeriod\(/);
+    expect(wrapper).toMatch(/quickAdd=\{quickAdd\}/);
+    expect(wrapper).toMatch(/id:\s*currentPeriod\.id/);
+    expect(wrapper).toMatch(/monthStart:\s*currentPeriod\.monthStart/);
+    expect(wrapper).toMatch(/currencyCode:\s*currentPeriod\.currencyCode/);
+    expect(wrapper).toMatch(/categories\.map\(\(category\) => \(\{/);
+    expect(wrapper).not.toMatch(/userId:\s*(?:currentPeriod|category)\.userId/);
+  });
+
   it("uses the session-aware wrapper at every AppShell call site", () => {
     for (const callerPath of appShellCallers) {
       const caller = source(resolve(callerPath));

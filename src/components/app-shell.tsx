@@ -11,6 +11,10 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  QuickAddTransactionForm,
+  type QuickAddTransactionData,
+} from "@/components/quick-add-transaction-form";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -28,10 +32,12 @@ const navigationItems = [
 export function AppShell({
   activeHref = "/",
   children,
+  quickAdd,
   viewer,
 }: {
   activeHref?: string;
   children?: ReactNode;
+  quickAdd?: QuickAddTransactionData;
   viewer?: { readonly name: string; readonly email: string };
 }) {
   const [isQuickAddOpen, setQuickAddOpen] = useState(false);
@@ -43,6 +49,7 @@ export function AppShell({
   useEffect(() => {
     if (isQuickAddOpen) {
       amountInputRef.current?.focus();
+      if (!amountInputRef.current) dialogRef.current?.focus();
     } else {
       invokingButtonRef.current?.focus();
     }
@@ -112,10 +119,12 @@ export function AppShell({
               current={item.href === activeHref}
             />
           ))}
-          <button className="desktop-add-button" onClick={openQuickAdd}>
-            <Plus aria-hidden="true" size={20} />
-            Añadir transacción
-          </button>
+          {quickAdd ? (
+            <button className="desktop-add-button" onClick={openQuickAdd} type="button">
+              <Plus aria-hidden="true" size={20} />
+              Añadir transacción
+            </button>
+          ) : null}
           {viewer ? (
             <span className="user-identity desktop-user-identity">{viewerLabel}</span>
           ) : (
@@ -146,7 +155,10 @@ export function AppShell({
         </main>
       </div>
 
-      <nav className="bottom-nav" aria-label="Navegación principal">
+      <nav
+        className={`bottom-nav${quickAdd ? "" : " bottom-nav-without-quick-add"}`}
+        aria-label="Navegación principal"
+      >
         <NavLink
           {...navigationItems[0]}
           current={activeHref === navigationItems[0].href}
@@ -155,17 +167,19 @@ export function AppShell({
           {...navigationItems[1]}
           current={activeHref === navigationItems[1].href}
         />
-        <button
-          className="bottom-add-button"
-          type="button"
-          aria-label="Añadir transacción"
-          onClick={openQuickAdd}
-        >
-          <span className="add-icon-wrap">
-            <Plus aria-hidden="true" size={24} />
-          </span>
-          <span>Añadir</span>
-        </button>
+        {quickAdd ? (
+          <button
+            className="bottom-add-button"
+            type="button"
+            aria-label="Añadir transacción"
+            onClick={openQuickAdd}
+          >
+            <span className="add-icon-wrap">
+              <Plus aria-hidden="true" size={24} />
+            </span>
+            <span>Añadir</span>
+          </button>
+        ) : null}
         <NavLink
           {...navigationItems[2]}
           current={activeHref === navigationItems[2].href}
@@ -204,31 +218,13 @@ export function AppShell({
               </button>
             </div>
 
-            <form className="quick-add-form">
-              <label htmlFor="transaction-amount">Monto</label>
-              <div className="amount-field">
-                <span aria-hidden="true">$</span>
-                <input
-                  id="transaction-amount"
-                  inputMode="decimal"
-                  placeholder="0"
-                  ref={amountInputRef}
-                  type="text"
-                />
-              </div>
-
-              <label htmlFor="transaction-category">Categoría</label>
-              <select id="transaction-category" disabled defaultValue="">
-                <option value="">Aún no hay categorías</option>
-              </select>
-
-              <p className="form-note" role="status">
-                Disponible en una fase posterior.
-              </p>
-              <button className="primary-button" disabled type="submit">
-                Guardar transacción
-              </button>
-            </form>
+            {quickAdd ? (
+              <QuickAddTransactionForm
+                amountInputRef={amountInputRef}
+                onSuccess={closeQuickAdd}
+                quickAdd={quickAdd}
+              />
+            ) : null}
           </section>
         </div>
       ) : null}
